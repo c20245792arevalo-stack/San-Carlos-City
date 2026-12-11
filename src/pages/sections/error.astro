@@ -1,0 +1,51 @@
+<section
+    class="mx-auto max-w-xl rounded-2xl border border-[#e5dfd5] bg-white px-6 py-10 text-center shadow-xl shadow-black/5 dark:border-[#2e3237] dark:bg-[#1e2124] dark:shadow-black/30 sm:px-10 sm:py-12"
+    aria-labelledby="error-title"
+>
+    <div
+        class="mx-auto mb-6 flex size-14 items-center justify-center rounded-full border border-[#be123c]/25 bg-[#be123c]/10 text-[#be123c] dark:border-[#fb7185]/30 dark:bg-[#fb7185]/15 dark:text-[#fb7185]"
+        aria-hidden="true"
+    >
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            class="size-7"
+        >
+            <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 8v4m0 4h.01M10.3 3.9 1.9 18.5A1.7 1.7 0 0 0 3.4 21h17.2a1.7 1.7 0 0 0 1.5-2.5L13.7 3.9a2 2 0 0 0-3.4 0Z"
+            />
+        </svg>
+    </div>
+    <p class="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#be123c] dark:text-[#fb7185]">
+        Message not sent
+    </p>
+    <h1
+        id="error-title"
+        class="text-2xl font-semibold tracking-tight text-[#1c1e21] dark:text-[#f7f5f2] sm:text-3xl"
+    >
+        We couldn't send your message
+    </h1>
+    <p class="mx-auto mt-4 max-w-md text-sm leading-6 text-[#1c1e21]/75 dark:text-[#f7f5f2]/75 sm:text-base">
+        Something interrupted the delivery. Your message wasn’t sent—please try
+        again in a moment.
+    </p>
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a
+            href="/visit"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#be123c] px-5 text-sm font-medium text-white shadow-sm transition hover:bg-[#9f1239] dark:bg-[#be123c] dark:hover:bg-[#e11d48]"
+        >
+            Try again
+        </a>
+        <a
+            href="/"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#e5dfd5] bg-[#faf8f5] px-5 text-sm font-medium text-[#1c1e21] transition hover:border-[#15803d]/50 hover:text-[#15803d] dark:border-[#2e3237] dark:bg-[#141618] dark:text-[#f7f5f2] dark:hover:border-[#34d399]/50 dark:hover:text-[#34d399]"
+        >
+            Back to home
+        </a>
+    </div>
+</section>

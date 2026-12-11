@@ -1,0 +1,122 @@
+---
+const currentPath = Astro.url.pathname;
+const links = [
+	{ href: "/", label: "Home" },
+	{ href: "/landmarks", label: "Landmarks" },
+	{ href: "/festivals", label: "Festivals" },
+	{ href: "/visit", label: "Visitor Guide" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-page/95 shadow-sm backdrop-blur">
+	<div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+		<a href="/" class="group flex min-w-0 items-center gap-3" aria-label="San Carlos Heritage Guide home">
+			<img
+				src="/images/pintaflores-logo.png"
+				alt="Pintaflores Festival San Carlos City Logo"
+				class="h-11 w-11 rounded-full object-cover ring-2 ring-[#be123c]/40 bg-[#faf8f5] p-0.5"
+			/>
+			<span class="truncate text-sm font-bold tracking-tight text-ink sm:text-base">
+				San Carlos Heritage Guide
+			</span>
+		</a>
+
+		<button
+			type="button"
+			class="inline-flex size-10 items-center justify-center rounded-lg border border-line text-ink transition hover:bg-surface-raised md:hidden"
+			data-menu-toggle
+			aria-controls="primary-navigation"
+			aria-expanded="false"
+			aria-label="Open navigation menu"
+		>
+			<svg viewBox="0 0 24 24" fill="none" class="size-5" stroke="currentColor" stroke-width="2">
+				<path d="M4 7h16M4 12h16M4 17h16" />
+			</svg>
+		</button>
+
+		<nav
+			id="primary-navigation"
+			class="absolute inset-x-0 top-full hidden flex flex-col gap-1 border-b border-line bg-page px-5 py-4 shadow-lg md:static md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+			aria-label="Main navigation"
+		>
+			{
+				links.map(({ href, label }) => {
+					const isActive = currentPath === href;
+					return (
+						<a
+							href={href}
+							class:list={[
+								"rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
+								isActive
+									? "bg-brand-soft text-brand"
+									: "text-muted hover:bg-surface-raised hover:text-leaf",
+							]}
+							aria-current={isActive ? "page" : undefined}
+						>
+							{label}
+						</a>
+					);
+				})
+			}
+			<button
+				type="button"
+				class="mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink transition hover:bg-surface-raised md:mt-0 md:ml-2"
+				data-theme-toggle
+				aria-label="Toggle dark mode"
+				aria-pressed="false"
+			>
+				<svg data-theme-icon="sun" viewBox="0 0 24 24" fill="none" class="size-4" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+					<circle cx="12" cy="12" r="4" />
+					<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+				</svg>
+				<svg data-theme-icon="moon" viewBox="0 0 24 24" fill="none" class="hidden size-4" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+					<path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+				</svg>
+				<span data-theme-label>Dark mode</span>
+			</button>
+		</nav>
+	</div>
+</header>
+
+<script>
+	const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+	const navigation = document.querySelector<HTMLElement>("#primary-navigation");
+	const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+	const themeLabel = document.querySelector<HTMLElement>("[data-theme-label]");
+	const sunIcon = document.querySelector<SVGElement>('[data-theme-icon="sun"]');
+	const moonIcon = document.querySelector<SVGElement>('[data-theme-icon="moon"]');
+
+	const syncThemeControl = () => {
+		const isDark = document.documentElement.classList.contains("dark");
+		themeLabel?.replaceChildren(document.createTextNode(isDark ? "Light mode" : "Dark mode"));
+		themeToggle?.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+		themeToggle?.setAttribute("aria-pressed", String(isDark));
+		sunIcon?.classList.toggle("hidden", isDark);
+		moonIcon?.classList.toggle("hidden", !isDark);
+	};
+
+	menuToggle?.addEventListener("click", () => {
+		if (!navigation) return;
+		const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+		menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+		menuToggle.setAttribute("aria-label", isExpanded ? "Open navigation menu" : "Close navigation menu");
+		navigation.classList.toggle("hidden", isExpanded);
+	});
+
+	navigation?.querySelectorAll("a").forEach((link) => {
+		link.addEventListener("click", () => {
+			navigation.classList.add("hidden");
+			menuToggle?.setAttribute("aria-expanded", "false");
+			menuToggle?.setAttribute("aria-label", "Open navigation menu");
+		});
+	});
+
+	themeToggle?.addEventListener("click", () => {
+		const nextTheme = document.documentElement.classList.contains("dark") ? "light" : "dark";
+		document.documentElement.classList.toggle("dark", nextTheme === "dark");
+		localStorage.setItem("theme", nextTheme);
+		syncThemeControl();
+	});
+
+	syncThemeControl();
+</script>

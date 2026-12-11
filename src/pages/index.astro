@@ -1,16 +1,298 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import { landmarks } from "../data/landmarks.js";
+import { festivals } from "../data/festivals.js";
+
+const featuredHighlights = [
+	...landmarks
+		.filter((landmark) => landmark.featured)
+		.map((landmark) => ({
+			...landmark,
+			type: "Landmark",
+			href: "/landmarks",
+		})),
+	...festivals
+		.filter((festival) => festival.featured)
+		.map((festival) => ({
+			...festival,
+			location: festival.month,
+			summary: festival.description,
+			type: "Festival",
+			href: "/festivals",
+		})),
+].slice(0, 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="San Carlos City, Negros Occidental | Heritage Guide"
+	description="Explore the culture, landscapes, Pintaflores Festival, and Sipaway Island heritage of San Carlos City, Negros Occidental."
+>
+	<main>
+		<section class="relative isolate overflow-hidden border-b border-line bg-page text-ink">
+			<div class="absolute inset-0 bg-gradient-to-br from-page via-surface to-surface-raised" aria-hidden="true"></div>
+			<svg
+				viewBox="0 0 240 240"
+				fill="none"
+				class="pointer-events-none absolute -right-10 top-4 h-64 w-64 text-leaf/20 sm:right-8 sm:top-10 sm:h-80 sm:w-80"
+				aria-hidden="true"
+			>
+				<path d="M37 200c31-78 83-126 165-153-5 80-49 140-165 153Z" stroke="currentColor" stroke-width="1.5" />
+				<path d="M37 200c48-55 94-96 165-153M73 163l-5-45m43 2-1-45m44 11 8-42m-55 82 43 7m-78 35 50 9" stroke="currentColor" stroke-width="1.2" />
+				<path d="M117 63c-29-8-35-32-16-53 24 11 32 28 16 53Zm48-15c-10-28 7-47 34-44 4 25-7 41-34 44Z" stroke="currentColor" stroke-width="1.5" />
+			</svg>
+
+			<div class="relative mx-auto grid min-h-[590px] max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:min-h-[650px] lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
+				<div class="max-w-3xl">
+					<p class="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand-soft px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-brand">
+						<span class="size-2 rounded-full bg-brand"></span>
+						Negros Occidental · Philippines
+					</p>
+					<h1 class="mt-7 text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-7xl">
+						San Carlos City,
+						<span class="block text-brand">Negros Occidental</span>
+					</h1>
+					<p class="mt-6 max-w-2xl text-lg leading-8 text-muted sm:text-xl">
+						Where Pintaflores blooms in dance and Sipaway Island welcomes you across the Tañon Strait.
+					</p>
+					<div class="mt-9 flex flex-col gap-3 sm:flex-row">
+						<a
+							href="/landmarks"
+							class="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand px-6 py-3 text-sm font-bold text-brand-foreground shadow-lg shadow-brand/15 transition hover:bg-brand-hover"
+						>
+							Explore Heritage &amp; Landmarks
+							<svg viewBox="0 0 24 24" fill="none" class="ml-2 size-4" stroke="currentColor" stroke-width="2" aria-hidden="true">
+								<path d="M5 12h14m-6-6 6 6-6 6" />
+							</svg>
+						</a>
+						<a
+							href="/visit"
+							class="inline-flex min-h-12 items-center justify-center rounded-xl border border-line bg-surface px-6 py-3 text-sm font-bold text-ink transition hover:border-leaf hover:bg-leaf-soft"
+						>
+							Plan Your Visit
+						</a>
+					</div>
+					<div class="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6 text-sm text-muted">
+						<span class="inline-flex items-center gap-2">
+							<svg viewBox="0 0 24 24" fill="none" class="size-4 text-leaf" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+								<path d="M3 16.5c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M3 11c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M12 3v3m-3-1 3 3 3-3" />
+							</svg>
+							Tañon Strait coast
+						</span>
+						<span class="inline-flex items-center gap-2">
+							<svg viewBox="0 0 24 24" fill="none" class="size-4 text-brand" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+								<path d="M12 3c1.5 4 3 5.5 7 7-4 1.5-5.5 3-7 7-1.5-4-3-5.5-7-7 4-1.5 5.5-3 7-7Z" />
+								<circle cx="12" cy="10" r="1" fill="currentColor" />
+							</svg>
+							Pintaflores home
+						</span>
+					</div>
+				</div>
+
+				<div class="relative mx-auto hidden w-full max-w-md lg:block">
+					<div class="absolute -inset-8 rounded-[2.5rem] border border-brand/20"></div>
+					<div class="absolute -inset-14 rounded-[3rem] border border-leaf/15"></div>
+					<div class="relative overflow-hidden rounded-[2rem] border border-line bg-surface p-6 shadow-2xl sm:p-8">
+						<svg
+							viewBox="0 0 160 160"
+							fill="none"
+							class="pointer-events-none absolute -right-5 -top-5 h-32 w-32 text-leaf/20"
+							aria-hidden="true"
+						>
+							<path d="M20 135c27-54 62-88 118-111-6 56-37 98-118 111Z" stroke="currentColor" stroke-width="1.5" />
+							<path d="M20 135 138 24m-80 76-5-34m35-10 4-34m-25 55 31 5m-61 36 37 7" stroke="currentColor" stroke-width="1.2" />
+						</svg>
+						<div class="relative flex items-center justify-between gap-4">
+							<p class="text-xs font-bold uppercase tracking-[0.2em] text-leaf">A city in bloom</p>
+							<span class="rounded-full border border-brand/20 bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
+								San Carlos · November
+							</span>
+						</div>
+						<div class="pintaflores-halo relative mx-auto mt-5 grid aspect-square w-full max-w-[18rem] place-items-center rounded-full">
+							<div class="pintaflores-frame aspect-square w-[88%] rounded-full p-1.5">
+								<img
+									src="/images/pintaflores-logo.png"
+									alt="Pintaflores Festival San Carlos City Logo"
+									class="h-full w-full rounded-full bg-white object-cover"
+								/>
+							</div>
+						</div>
+						<div class="relative mt-3 text-center">
+							<h2 class="text-xl font-bold text-ink">Pintaflores Festival</h2>
+							<p class="mt-1 text-sm leading-6 text-muted">Floral artistry, tattoo dance, and local devotion</p>
+						</div>
+						<div class="mt-5 flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-leaf">
+							<span class="h-px w-8 bg-leaf/35"></span>
+							<span>Rooted in community</span>
+							<span class="h-px w-8 bg-leaf/35"></span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<Section
+			id="destination"
+			title="A city between sea, island, and highland"
+			subtitle="San Carlos City brings together a distinctive coastal setting and a rich cultural life shaped by its communities."
+		>
+			<div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
+				<div class="relative overflow-hidden rounded-3xl border border-line bg-surface p-7 shadow-sm sm:p-9">
+					<svg viewBox="0 0 120 120" fill="none" class="pointer-events-none absolute -right-3 -top-3 h-24 w-24 text-leaf/15" aria-hidden="true">
+						<path d="M15 102c22-42 51-69 96-86-4 45-30 76-96 86Z" stroke="currentColor" stroke-width="1.5" />
+						<path d="M15 102 111 16m-65 60-4-27m29-8 3-27m-20 45 26 4" stroke="currentColor" stroke-width="1.2" />
+					</svg>
+					<div class="relative">
+						<p class="text-xs font-bold uppercase tracking-[0.18em] text-brand">The San Carlos story</p>
+						<p class="mt-5 text-base leading-8 text-muted">
+							Facing the Tañon Strait, San Carlos looks out toward Sipaway (Refugio) Island, where daily life is closely tied to the sea. Inland, the landscape rises through farms and upland communities toward Mount Kanlaon. Across the city, faith, local memory, and creative expression meet in landmarks like St. Charles Borromeo Cathedral and in the color and movement of the annual Pintaflores Festival.
+						</p>
+						<p class="mt-4 text-base leading-8 text-muted">
+							This is a place to slow down, meet local stories with respect, and experience the connections between landscape, community, and tradition.
+						</p>
+					</div>
+				</div>
+				<div class="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+					<div class="flex items-start gap-4 rounded-2xl border border-line bg-surface-raised p-5">
+						<span class="grid size-11 shrink-0 place-items-center rounded-xl bg-leaf-soft text-leaf">
+							<svg viewBox="0 0 24 24" fill="none" class="size-5" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+								<path d="M3 16.5c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M3 11c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0" />
+								<path d="M12 4c2.2 2.5 3.3 4 3.3 5.3a3.3 3.3 0 1 1-6.6 0C8.7 8 9.8 6.5 12 4Z" />
+							</svg>
+						</span>
+						<div>
+							<p class="text-sm font-bold text-ink">Island &amp; coastal life</p>
+							<p class="mt-1 text-sm leading-6 text-muted">Sipaway Island and the Tañon Strait</p>
+						</div>
+					</div>
+					<div class="flex items-start gap-4 rounded-2xl border border-line bg-surface-raised p-5">
+						<span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
+							<svg viewBox="0 0 24 24" fill="none" class="size-5" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+								<path d="M4 20V9l8-5 8 5v11H4Z" />
+								<path d="M9 20v-6h6v6M8 10h.01M16 10h.01" />
+							</svg>
+						</span>
+						<div>
+							<p class="text-sm font-bold text-ink">Heritage cathedral</p>
+							<p class="mt-1 text-sm leading-6 text-muted">St. Charles Borromeo, the city's patron</p>
+						</div>
+					</div>
+					<div class="flex items-start gap-4 rounded-2xl border border-line bg-surface-raised p-5">
+						<span class="grid size-11 shrink-0 place-items-center rounded-xl bg-leaf-soft text-leaf">
+							<svg viewBox="0 0 24 24" fill="none" class="size-5" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+								<path d="M12 3c1.4 3.5 2.8 4.9 6.3 6.3-3.5 1.4-4.9 2.8-6.3 6.3-1.4-3.5-2.8-4.9-6.3-6.3C9.2 7.9 10.6 6.5 12 3Z" />
+								<path d="M18.5 15.5c.6 1.5 1.2 2.1 2.7 2.7-1.5.6-2.1 1.2-2.7 2.7-.6-1.5-1.2-2.1-2.7-2.7 1.5-.6 2.1-1.2 2.7-2.7Z" />
+							</svg>
+						</span>
+						<div>
+							<p class="text-sm font-bold text-ink">Annual floral festival</p>
+							<p class="mt-1 text-sm leading-6 text-muted">Pintaflores celebrates local culture and devotion</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</Section>
+
+		<Section
+			id="highlights"
+			class="bg-surface-raised"
+			title="Begin with these local highlights"
+			subtitle="A first look at featured places and traditions, selected from the guide."
+		>
+			<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+				{
+					featuredHighlights.map((item) => (
+						<article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-lg">
+							<div class:list={[
+								"relative flex h-40 items-end overflow-hidden border-b border-line p-5",
+								item.type === "Festival" ? "bg-brand-soft" : "bg-leaf-soft",
+							]}>
+								<svg
+									viewBox="0 0 180 120"
+									fill="none"
+									class:list={[
+										"absolute -right-2 -top-3 h-36 w-44",
+										item.type === "Festival" ? "text-brand/35" : "text-leaf/35",
+									]}
+									aria-hidden="true"
+								>
+									<path d="M28 103c26-42 64-70 125-88-5 48-40 78-125 88Z" stroke="currentColor" stroke-width="1.5" />
+									<path d="M28 103 153 15m-85 60-4-28m38-15 4-25m-27 41 32 5" stroke="currentColor" stroke-width="1.2" />
+									<path d="M77 36c-18-5-22-19-10-32 15 7 20 17 10 32Zm31-10c-6-17 4-29 21-27 2 15-4 25-21 27Z" stroke="currentColor" stroke-width="1.2" />
+								</svg>
+								<span
+									class:list={[
+										"relative rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider",
+										item.type === "Festival"
+											? "bg-brand text-brand-foreground"
+											: "bg-leaf text-leaf-foreground",
+									]}
+								>
+									{item.type}
+								</span>
+							</div>
+							<div class="flex flex-1 flex-col p-6">
+								<p class="text-xs font-semibold uppercase tracking-wider text-muted">{item.location}</p>
+								<h3 class="mt-2 text-xl font-bold leading-snug text-ink">{item.name}</h3>
+								<p class="mt-3 flex-1 text-sm leading-6 text-muted">{item.summary}</p>
+								<a
+									href={item.href}
+									class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand transition group-hover:gap-3"
+								>
+									Explore {item.type.toLowerCase()}
+									<svg viewBox="0 0 24 24" fill="none" class="size-4" stroke="currentColor" stroke-width="2" aria-hidden="true">
+										<path d="M5 12h14m-6-6 6 6-6 6" />
+									</svg>
+								</a>
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</Section>
+
+		<Section id="explore-more" class="py-12 lg:py-16">
+			<div class="relative overflow-hidden rounded-3xl border border-brand/20 bg-surface-raised px-6 py-10 shadow-sm sm:px-10 lg:px-14 lg:py-12">
+				<svg viewBox="0 0 220 160" fill="none" class="pointer-events-none absolute -right-6 -top-10 h-48 w-56 text-leaf/20" aria-hidden="true">
+					<path d="M28 138c38-64 91-107 171-128-7 68-50 113-171 128Z" stroke="currentColor" stroke-width="1.5" />
+					<path d="M28 138 199 10m-117 93-6-40m52-23 5-35m-39 62 43 6m-79 51 51 9" stroke="currentColor" stroke-width="1.2" />
+				</svg>
+				<div class="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+					<div class="max-w-2xl">
+						<p class="text-xs font-bold uppercase tracking-[0.2em] text-leaf">Keep exploring</p>
+						<h2 class="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Make room for local stories.</h2>
+						<p class="mt-3 text-base leading-7 text-muted">
+							Find the places, celebrations, and practical details that can help shape a thoughtful visit.
+						</p>
+					</div>
+					<nav class="flex flex-col gap-3 sm:flex-row lg:flex-col" aria-label="Explore the guide">
+						<a href="/landmarks" class="inline-flex items-center justify-between gap-5 rounded-xl bg-brand px-5 py-3 text-sm font-bold text-brand-foreground transition hover:bg-brand-hover">
+							Landmarks catalog <span aria-hidden="true">→</span>
+						</a>
+						<a href="/festivals" class="inline-flex items-center justify-between gap-5 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-bold text-leaf transition hover:border-leaf hover:bg-leaf-soft">
+							Festival calendar <span aria-hidden="true">→</span>
+						</a>
+						<a href="/visit" class="inline-flex items-center justify-between gap-5 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-bold text-ink transition hover:border-brand/50 hover:bg-brand-soft">
+							Practical visitor guide <span aria-hidden="true">→</span>
+						</a>
+					</nav>
+				</div>
+			</div>
+		</Section>
+	</main>
+</BaseLayout>
+
+<style>
+	.pintaflores-halo {
+		background:
+			radial-gradient(circle, color-mix(in srgb, var(--brand) 20%, transparent), transparent 68%),
+			radial-gradient(circle, color-mix(in srgb, var(--leaf) 14%, transparent), transparent 76%);
+	}
+
+	.pintaflores-frame {
+		background: conic-gradient(from 25deg, var(--brand), var(--leaf), var(--brand));
+		box-shadow:
+			0 0 0 1px color-mix(in srgb, var(--brand) 20%, transparent),
+			0 0 38px color-mix(in srgb, var(--leaf) 18%, transparent);
+	}
+</style>

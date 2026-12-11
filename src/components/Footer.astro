@@ -1,0 +1,39 @@
+---
+const links = [
+	{ href: "/", label: "Home" },
+	{ href: "/landmarks", label: "Landmarks" },
+	{ href: "/festivals", label: "Festivals" },
+	{ href: "/visit", label: "Visitor Guide" },
+];
+---
+
+<footer class="border-t border-line bg-surface">
+	<div class="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+		<div>
+			<a href="/" class="text-base font-bold tracking-tight text-ink">San Carlos Heritage Guide</a>
+			<p class="mt-3 max-w-sm text-sm leading-6 text-muted">
+				A visitor introduction to the cultural heritage, living traditions, and landscapes of San Carlos City.
+			</p>
+		</div>
+
+		<nav aria-label="Footer navigation">
+			<h2 class="text-sm font-bold text-ink">Explore</h2>
+			<ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+				{links.map(({ href, label }) => <li><a class="text-muted transition hover:text-turquoise-700 dark:hover:text-turquoise-200" href={href}>{label}</a></li>)}
+			</ul>
+		</nav>
+
+		<div>
+			<h2 class="text-sm font-bold text-ink">Find us in Negros Occidental</h2>
+			<p class="mt-3 text-sm leading-6 text-muted">
+				San Carlos City faces the Tañon Strait, with Sipaway Island offshore and the Mount Kanlaon highlands inland.
+			</p>
+		</div>
+	</div>
+	<div class="border-t border-line">
+		<div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs leading-5 text-muted sm:px-8 md:flex-row md:items-center md:justify-between">
+			<p>Created as an independent cultural heritage and visitor guide. Please respect local customs, communities, and protected areas.</p>
+			<p>Honor the people and traditions that make San Carlos City home.</p>
+		</div>
+	</div>
+</footer>

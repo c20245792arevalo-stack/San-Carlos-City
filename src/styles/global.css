@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--color-soft-pearl: #faf8f5;
+	--color-warm-pearl: #f3efe9;
+	--color-charcoal: #141618;
+	--color-charcoal-surface: #1e2124;
+	--color-charcoal-border: #2e3237;
+	--color-deep-charcoal: #1c1e21;
+
+	--color-botanical-crimson: #be123c;
+	--color-botanical-crimson-hover: #9f1239;
+	--color-botanical-crimson-highlight: #fb7185;
+	--color-botanical-leaf: #15803d;
+	--color-botanical-leaf-secondary: #2f6f4e;
+	--color-botanical-leaf-highlight: #34d399;
+}
+
+:root {
+	color-scheme: light;
+	--page: #faf8f5;
+	--surface: #ffffff;
+	--surface-raised: #f3efe9;
+	--ink: #1c1e21;
+	--muted: #4b5055;
+	--line: #e5dfd5;
+	--brand: #be123c;
+	--brand-hover: #9f1239;
+	--brand-foreground: #ffffff;
+	--brand-soft: #fff1f2;
+	--leaf: #15803d;
+	--leaf-secondary: #2f6f4e;
+	--leaf-foreground: #ffffff;
+	--leaf-soft: #ecfdf3;
+}
+
+.dark {
+	color-scheme: dark;
+	--page: #141618;
+	--surface: #1e2124;
+	--surface-raised: #1e2124;
+	--ink: #f7f5f2;
+	--muted: #c8c6c3;
+	--line: #2e3237;
+	--brand: #fb7185;
+	--brand-hover: #fda4af;
+	--brand-foreground: #141618;
+	--brand-soft: #3b2028;
+	--leaf: #34d399;
+	--leaf-secondary: #34d399;
+	--leaf-foreground: #141618;
+	--leaf-soft: #183026;
+}
+
+@theme inline {
+	--color-page: var(--page);
+	--color-surface: var(--surface);
+	--color-surface-raised: var(--surface-raised);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-line: var(--line);
+	--color-brand: var(--brand);
+	--color-brand-hover: var(--brand-hover);
+	--color-brand-foreground: var(--brand-foreground);
+	--color-brand-soft: var(--brand-soft);
+	--color-leaf: var(--leaf);
+	--color-leaf-secondary: var(--leaf-secondary);
+	--color-leaf-foreground: var(--leaf-foreground);
+	--color-leaf-soft: var(--leaf-soft);
+}
+
+@layer base {
+	* {
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 6rem;
+	}
+
+	body {
+		margin: 0;
+		background-color: var(--page);
+		color: var(--ink);
+		font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	::selection {
+		background-color: color-mix(in srgb, var(--brand) 24%, var(--page));
+		color: var(--ink);
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--brand);
+		outline-offset: 3px;
+	}
+}
+
+#scroll-progress {
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 100ms linear;
+}
+
+.reveal {
+	scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	#scroll-progress {
+		transition: none;
+	}
+}

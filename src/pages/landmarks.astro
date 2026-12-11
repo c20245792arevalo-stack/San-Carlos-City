@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+import { landmarks } from "../data/landmarks.js";
+---
+
+<BaseLayout
+	title="Heritage & Landmarks | San Carlos Heritage Guide"
+	description="Explore the natural, religious, architectural, civic, and living craft heritage of San Carlos City, Negros Occidental."
+>
+	<main>
+		<PageHeader
+			eyebrow="HERITAGE & LANDMARKS"
+			title="Sacred, Historic & Natural Heritage of San Carlos"
+			subtitle="Discover the island landscapes, historic places, highland heritage, and living traditions that tell the story of San Carlos City."
+		/>
+		<Section
+			id="landmark-catalog"
+			title="Explore the heritage of San Carlos"
+			subtitle="Plan a respectful visit, check local access guidance, and take time to learn from the communities who care for these places."
+		>
+			<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+				{landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+			</div>
+		</Section>
+	</main>
+</BaseLayout>

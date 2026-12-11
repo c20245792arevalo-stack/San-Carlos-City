@@ -1,0 +1,36 @@
+---
+interface Props {
+	eyebrow: string;
+	title: string;
+	subtitle: string;
+}
+
+const { eyebrow, title, subtitle } = Astro.props;
+---
+
+<header class="page-header-reveal relative isolate overflow-hidden border-b border-line bg-page">
+	<div class="absolute inset-0 bg-gradient-to-br from-page via-surface to-page" aria-hidden="true"></div>
+	<svg
+		viewBox="0 0 240 180"
+		fill="none"
+		class="pointer-events-none absolute -right-8 -top-5 h-44 w-56 text-leaf/20 sm:right-8 sm:h-52 sm:w-64"
+		aria-hidden="true"
+	>
+		<path d="M25 155c35-66 89-111 184-137-7 73-53 121-184 137Z" stroke="currentColor" stroke-width="1.5" />
+		<path d="M25 155 209 18m-125 103-6-43m56-25 5-37m-42 65 46 7m-85 54 54 10" stroke="currentColor" stroke-width="1.2" />
+		<path d="M108 68c-27-7-33-29-15-49 22 10 30 26 15 49Zm50-15c-9-26 6-43 31-40 3 23-7 37-31 40Z" stroke="currentColor" stroke-width="1.4" />
+	</svg>
+
+	<div class="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-18 lg:py-20">
+		<p class="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-brand">
+			<span class="size-2 rounded-full bg-brand"></span>
+			{eyebrow}
+		</p>
+		<h1 class="mt-5 max-w-4xl text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
+			{title}
+		</h1>
+		<p class="mt-4 max-w-3xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+			{subtitle}
+		</p>
+	</div>
+</header>

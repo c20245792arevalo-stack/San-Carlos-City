@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import { festivals } from "../data/festivals.js";
+---
+
+<BaseLayout
+	title="Festivals & Cultural Calendar | San Carlos Heritage Guide"
+	description="Explore the Pintaflores Festival, Kalubihan Festival, Feast of St. Charles Borromeo, and Charter Day traditions of San Carlos City."
+>
+	<main>
+		<PageHeader
+			eyebrow="FESTIVALS & CULTURAL CALENDAR"
+			title="Living Traditions & Floral Celebrations"
+			subtitle="Discover the community celebrations, religious traditions, and civic events that bring San Carlos City together throughout the year."
+		/>
+
+		<Section
+			id="festival-calendar"
+			title="A calendar rooted in community"
+			subtitle="Festival dates and programs may change. Check current city and parish announcements when planning your visit."
+		>
+			<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-2">
+				{festivals.map((festival) => <FestivalCard festival={festival} />)}
+			</div>
+		</Section>
+
+		<Section
+			id="visitor-etiquette"
+			class="bg-surface-raised"
+			title="Visitor Etiquette & Travel Tips"
+			subtitle="Celebrate with care: respect local customs, protect the environment, and leave room for community life."
+		>
+			<div class="grid gap-5 md:grid-cols-3">
+				<article class="rounded-2xl border border-brand/20 bg-surface p-6 shadow-sm">
+					<span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand">
+						<svg viewBox="0 0 24 24" fill="none" class="size-5" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+							<path d="M4 20V9l8-5 8 5v11H4Z" />
+							<path d="M9 20v-6h6v6M8 10h.01M16 10h.01" />
+						</svg>
+					</span>
+					<h3 class="mt-4 text-lg font-bold text-ink">Honor sacred spaces</h3>
+					<p class="mt-2 text-sm leading-6 text-muted">
+						During the Feast of St. Charles Borromeo, dress respectfully, keep a quiet presence in the cathedral, and follow parish guidance during novena Masses and religious processions.
+					</p>
+				</article>
+
+				<article class="rounded-2xl border border-brand/20 bg-surface p-6 shadow-sm">
+					<span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand">
+						<svg viewBox="0 0 24 24" fill="none" class="size-5" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+							<path d="M4 7h16v13H4zM8 7l1.5-3h5L16 7M8 12h.01M16 12h.01M9 16c1.7 1.3 4.3 1.3 6 0" />
+						</svg>
+					</span>
+					<h3 class="mt-4 text-lg font-bold text-ink">Make space for dancers</h3>
+					<p class="mt-2 text-sm leading-6 text-muted">
+						Ask permission before taking close-up portraits of Pintaflores dancers. Keep parade routes clear, avoid blocking performers or spectators, and follow marshal directions.
+					</p>
+				</article>
+
+				<article class="rounded-2xl border border-leaf/25 bg-surface p-6 shadow-sm">
+					<span class="grid size-11 place-items-center rounded-xl bg-leaf-soft text-leaf">
+						<svg viewBox="0 0 24 24" fill="none" class="size-5" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+							<path d="M12 3c3.5 4 5.5 6.7 5.5 9.5a5.5 5.5 0 1 1-11 0C6.5 9.7 8.5 7 12 3Z" />
+							<path d="M19 3v4m-2-2h4M4 18l2 2m0-2-2 2" />
+						</svg>
+					</span>
+					<h3 class="mt-4 text-lg font-bold text-ink">Travel thoughtfully</h3>
+					<p class="mt-2 text-sm leading-6 text-muted">
+						Choose reef-safe sunscreen for Sipaway Island, bring water and stay hydrated in the November and July heat, and book ferries and accommodation early for fiesta week.
+					</p>
+				</article>
+			</div>
+		</Section>
+	</main>
+</BaseLayout>

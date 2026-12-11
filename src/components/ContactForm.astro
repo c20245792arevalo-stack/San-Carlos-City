@@ -1,0 +1,76 @@
+<form
+	class="reveal rounded-3xl border border-line bg-white p-6 shadow-sm dark:bg-charcoal-surface sm:p-8"
+	method="POST"
+	action="/api/contact"
+>
+	<div class="grid gap-5 sm:grid-cols-2">
+		<div>
+			<label for="name" class="mb-2 block text-sm font-semibold text-ink">Full Name</label>
+			<input
+				id="name"
+				name="name"
+				type="text"
+				autocomplete="name"
+				required
+				class="w-full rounded-xl border border-line bg-soft-pearl px-4 py-3 text-ink placeholder:text-muted/75 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/50 dark:bg-charcoal"
+				placeholder="Your full name"
+			/>
+		</div>
+
+		<div>
+			<label for="email" class="mb-2 block text-sm font-semibold text-ink">Email Address</label>
+			<input
+				id="email"
+				name="email"
+				type="email"
+				autocomplete="email"
+				required
+				class="w-full rounded-xl border border-line bg-soft-pearl px-4 py-3 text-ink placeholder:text-muted/75 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/50 dark:bg-charcoal"
+				placeholder="you@example.com"
+			/>
+		</div>
+
+		<div class="sm:col-span-2">
+			<label for="subject" class="mb-2 block text-sm font-semibold text-ink">Inquiry Topic</label>
+			<select
+				id="subject"
+				name="subject"
+				required
+				class="w-full rounded-xl border border-line bg-soft-pearl px-4 py-3 text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/50 dark:bg-charcoal"
+			>
+				<option value="" disabled selected>Choose a topic</option>
+				<option value="Sipaway Island Boat &amp; Tour Inquiry">Sipaway Island Boat &amp; Tour Inquiry</option>
+				<option value="Pintaflores Festival Schedule">Pintaflores Festival Schedule</option>
+				<option value="Heritage Site Access &amp; Group Visit">Heritage Site Access &amp; Group Visit</option>
+				<option value="General Visitor Feedback">General Visitor Feedback</option>
+			</select>
+		</div>
+
+		<div class="sm:col-span-2">
+			<label for="message" class="mb-2 block text-sm font-semibold text-ink">Your Inquiry or Feedback</label>
+			<textarea
+				id="message"
+				name="message"
+				required
+				minlength="10"
+				rows="6"
+				aria-describedby="message-hint"
+				class="w-full resize-y rounded-xl border border-line bg-soft-pearl px-4 py-3 text-ink placeholder:text-muted/75 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/50 dark:bg-charcoal"
+				placeholder="Tell us how we can help with your visit..."
+			></textarea>
+			<p id="message-hint" class="mt-2 text-xs leading-5 text-muted">Please include at least 10 characters so we can assist you.</p>
+		</div>
+
+		<div class="hidden" aria-hidden="true">
+			<label for="website">Website</label>
+			<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+		</div>
+	</div>
+
+	<button
+		type="submit"
+		class="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-botanical-crimson px-6 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-botanical-crimson-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-charcoal-surface sm:w-auto"
+	>
+		Send Inquiry to Tourism Desk
+	</button>
+</form>

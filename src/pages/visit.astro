@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import ContactForm from "../components/ContactForm.astro";
+---
+
+<BaseLayout
+	title="Visitor Guide | San Carlos Heritage Guide"
+	description="Plan your trip to San Carlos City, Negros Occidental with practical land and sea routes, seasonal travel tips, visitor desk details, and tourism inquiry support."
+>
+	<main>
+		<PageHeader
+			eyebrow="VISITOR GUIDE & TOURISM DESK"
+			title="Plan Your Cultural Journey to San Carlos City"
+			subtitle="Essential travel routes, seasonal recommendations, and direct assistance from the local tourism desk."
+		/>
+
+		<Section
+			id="visitor-information"
+			title="Practical Visitor Information"
+			subtitle="Use these local travel notes to plan your route, choose a season, and prepare for visits around San Carlos City."
+		>
+			<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+				<article class="reveal h-full rounded-3xl border border-line bg-surface p-6 shadow-sm">
+					<span class="inline-flex rounded-full bg-brand-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">Getting here</span>
+					<h3 class="mt-4 text-xl font-bold text-ink">How to Get There (By Land &amp; Sea)</h3>
+					<ul class="mt-5 space-y-4 text-sm leading-6 text-muted">
+						<li><strong class="font-semibold text-ink">From Bacolod City:</strong> About 2.5 to 3 hours by Ceres Liner bus or private vehicle via the scenic Don Salvador Benedicto (DSB) highway.</li>
+						<li><strong class="font-semibold text-ink">From Cebu (Toledo Port):</strong> About 45–60 minutes by fast craft or RoRo ferry across the Tañon Strait directly to San Carlos City Port.</li>
+						<li><strong class="font-semibold text-ink">From Dumaguete City:</strong> About 3.5 to 4 hours northbound along the coastal highway.</li>
+						<li><strong class="font-semibold text-ink">To Sipaway Island:</strong> Take an approximately 15-minute outrigger pumpboat ride from the San Carlos City Wharf.</li>
+					</ul>
+				</article>
+
+				<article class="reveal h-full rounded-3xl border border-line bg-surface p-6 shadow-sm">
+					<span class="inline-flex rounded-full bg-leaf-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-leaf">When to visit</span>
+					<h3 class="mt-4 text-xl font-bold text-ink">Best Months to Visit</h3>
+					<ul class="mt-5 space-y-5 text-sm leading-6 text-muted">
+						<li>
+							<strong class="font-semibold text-ink">Peak Festival Season (Early November):</strong>
+							Experience the Pintaflores Festival (November 3–5) and the Feast of St. Charles Borromeo (November 4).
+						</li>
+						<li>
+							<strong class="font-semibold text-ink">Dry Coastal &amp; Highland Weather (December–May):</strong>
+							Ideal for Sipaway Island sandbars, marine sanctuaries, and Codcod Rice Terraces trekking.
+						</li>
+						<li>
+							<strong class="font-semibold text-ink">Civic Heritage Celebration (July 1):</strong>
+							See San Carlos City Charter Day parades and cultural showcases.
+						</li>
+					</ul>
+				</article>
+
+				<article class="reveal h-full rounded-3xl border border-line bg-surface p-6 shadow-sm">
+					<span class="inline-flex rounded-full bg-brand-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">Local assistance</span>
+					<h3 class="mt-4 text-xl font-bold text-ink">Local Tourism Office &amp; Visitor Desk Hours</h3>
+					<ul class="mt-5 space-y-4 text-sm leading-6 text-muted">
+						<li><strong class="font-semibold text-ink">Office Location:</strong> San Carlos City Tourism Office, City Hall Compound / People's Park Visitor Desk, San Carlos City, Negros Occidental.</li>
+						<li><strong class="font-semibold text-ink">Operating Hours:</strong> Monday–Friday, 8:00 AM–5:00 PM. Extended helpdesk hours may be available during Pintaflores Festival week and holiday weekends.</li>
+						<li><strong class="font-semibold text-ink">Visitor Reminders:</strong> Register at the wharf dispatch desk before boarding boats to Sipaway Island, and confirm parish schedules before Cathedral tours.</li>
+					</ul>
+				</article>
+			</div>
+		</Section>
+
+		<Section
+			id="tourism-inquiry"
+			class="bg-surface-raised"
+			title="Tourism Inquiry & Visitor Feedback"
+			subtitle="Contact the local tourism desk for help preparing a thoughtful visit."
+		>
+			<div class="grid grid-cols-1 gap-8 lg:grid-cols-5">
+				<aside class="reveal self-start rounded-3xl border border-leaf/25 bg-surface p-6 sm:p-8 lg:col-span-2">
+					<span class="inline-flex rounded-full bg-leaf-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-leaf">Tourism Desk</span>
+					<h3 class="mt-4 text-2xl font-bold tracking-tight text-ink">We’re glad to help you plan.</h3>
+					<p class="mt-4 text-sm leading-7 text-muted">
+						Send your question about local routes, visitor services, or cultural sites. The tourism desk can provide guidance on coordinating group heritage visits and help you prepare for local customs.
+					</p>
+					<p class="mt-4 text-sm leading-7 text-muted">
+						Messages are reviewed during weekday office hours, with response times varying during festival week and holidays. For group visits, include your preferred date, group size, and sites of interest.
+					</p>
+					<div class="mt-6 border-t border-line pt-5">
+						<h4 class="text-sm font-bold text-ink">A few cultural courtesies</h4>
+						<ul class="mt-3 space-y-2 text-sm leading-6 text-muted">
+							<li class="flex gap-2"><span class="font-bold text-leaf" aria-hidden="true">•</span><span>Ask permission before close-up photos of performers or residents.</span></li>
+							<li class="flex gap-2"><span class="font-bold text-leaf" aria-hidden="true">•</span><span>Dress and behave respectfully in churches and other sacred places.</span></li>
+							<li class="flex gap-2"><span class="font-bold text-leaf" aria-hidden="true">•</span><span>Follow site guidance and leave cultural and natural places undisturbed.</span></li>
+						</ul>
+					</div>
+				</aside>
+
+				<div class="lg:col-span-3">
+					<ContactForm />
+				</div>
+			</div>
+		</Section>
+	</main>
+</BaseLayout>

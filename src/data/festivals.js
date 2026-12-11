@@ -17,24 +17,9 @@ export const festivals = [
 		featured: true,
 	},
 	{
-		id: "kalubihan",
-		name: "Kalubihan Festival",
-		month: "Dates vary",
-		theme: "Coconut industry, crafts, and thanksgiving",
-		description:
-			"A community celebration of San Carlos City's coconut industry, its crafts and livelihoods, and a shared spirit of thanksgiving.",
-		highlights: [
-			"Coconut industry heritage",
-			"Coconut-inspired crafts and traditions",
-			"Community thanksgiving",
-		],
-		etiquetteTip:
-			"Treat demonstrations as living community knowledge and ask makers before photographing their work.",
-		featured: false,
-	},
-	{
 		id: "feast-of-st-charles-borromeo",
 		name: "Feast of St. Charles Borromeo",
+		image: "/images/feast-st-charles.jpg",
 		month: "November 4",
 		theme: "Faith, fellowship, and the city's patron",
 		description:
@@ -51,6 +36,7 @@ export const festivals = [
 	{
 		id: "charter-day",
 		name: "San Carlos City Charter Day & Cultural Week",
+		image: "/images/san-carlos-charter-day.jpg",
 		month: "July 1",
 		theme: "Civic heritage, parades, and local arts",
 		description:
@@ -62,6 +48,23 @@ export const festivals = [
 		],
 		etiquetteTip:
 			"Check city announcements for the latest schedule, road closures, and event guidance.",
+		featured: false,
+	},
+	{
+		id: "pintaflores-bata-ritual-dance",
+		name: "Pintaflores Bata & Ritual Dance Showcase",
+		image: "/images/pintaflores-bata.jpg",
+		month: "Early November",
+		theme: "Youth street dance, floral choreography, and Nabingkalan storytelling",
+		description:
+			"A dedicated festival showcase featuring youth performers (Pintaflores Bata) and theatrical ritual dances depicting the legend of Princess Nabingkalan and the triumph of good over evil.",
+		highlights: [
+			"Youth street-dance competition (Pintaflores Bata)",
+			"Theatrical ritual storytelling of Princess Nabingkalan",
+			"Vibrant floral fans and hand-painted costumes",
+		],
+		etiquetteTip:
+			"Arrive early at the city auditorium or parade route for seating, and cheer respectfully while keeping performance zones clear.",
 		featured: false,
 	},
 ];

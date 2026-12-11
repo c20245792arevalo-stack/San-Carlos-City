@@ -8,7 +8,7 @@ import { festivals } from "../data/festivals.js";
 
 <BaseLayout
 	title="Festivals & Cultural Calendar | San Carlos Heritage Guide"
-	description="Explore the Pintaflores Festival, Kalubihan Festival, Feast of St. Charles Borromeo, and Charter Day traditions of San Carlos City."
+	description="Explore Pintaflores, the Feast of St. Charles Borromeo, San Carlos City Charter Day, and the Pintaflores Bata & Ritual Dance Showcase."
 >
 	<main>
 		<PageHeader
@@ -22,7 +22,7 @@ import { festivals } from "../data/festivals.js";
 			title="A calendar rooted in community"
 			subtitle="Festival dates and programs may change. Check current city and parish announcements when planning your visit."
 		>
-			<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-2">
+			<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 				{festivals.map((festival) => <FestivalCard festival={festival} />)}
 			</div>
 		</Section>

@@ -9,7 +9,7 @@ const featuredHighlights = [
 		.filter((landmark) => landmark.featured)
 		.map((landmark) => ({
 			...landmark,
-			type: "Landmark",
+			type: "Heritage",
 			href: "/landmarks",
 		})),
 	...festivals
@@ -203,26 +203,16 @@ const featuredHighlights = [
 				{
 					featuredHighlights.map((item) => (
 						<article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-lg">
-							<div class:list={[
-								"relative flex h-40 items-end overflow-hidden border-b border-line p-5",
-								item.type === "Festival" ? "bg-brand-soft" : "bg-leaf-soft",
-							]}>
-								<svg
-									viewBox="0 0 180 120"
-									fill="none"
-									class:list={[
-										"absolute -right-2 -top-3 h-36 w-44",
-										item.type === "Festival" ? "text-brand/35" : "text-leaf/35",
-									]}
-									aria-hidden="true"
-								>
-									<path d="M28 103c26-42 64-70 125-88-5 48-40 78-125 88Z" stroke="currentColor" stroke-width="1.5" />
-									<path d="M28 103 153 15m-85 60-4-28m38-15 4-25m-27 41 32 5" stroke="currentColor" stroke-width="1.2" />
-									<path d="M77 36c-18-5-22-19-10-32 15 7 20 17 10 32Zm31-10c-6-17 4-29 21-27 2 15-4 25-21 27Z" stroke="currentColor" stroke-width="1.2" />
-								</svg>
+							<div class="relative h-48 w-full overflow-hidden">
+								<img
+									src={item.image}
+									alt={item.name}
+									class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+								/>
+								<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" aria-hidden="true"></div>
 								<span
 									class:list={[
-										"relative rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider",
+										"absolute bottom-4 left-4 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider shadow-sm",
 										item.type === "Festival"
 											? "bg-brand text-brand-foreground"
 											: "bg-leaf text-leaf-foreground",

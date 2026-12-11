@@ -2,6 +2,7 @@ export const festivals = [
 	{
 		id: "pintaflores",
 		name: "Pintaflores Festival",
+		image: "/images/pintaflores-festival.jpg",
 		month: "November",
 		theme: "Floral artistry, devotion, and community",
 		description:

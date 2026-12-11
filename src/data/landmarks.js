@@ -2,6 +2,7 @@ export const landmarks = [
 	{
 		id: "sipaway-island",
 		name: "Sipaway (Refugio) Island",
+		image: "/images/sipaway-island.jpg",
 		category: "Island & Coastal Heritage",
 		location: "Tañon Strait, off the San Carlos City coast",
 		summary:
@@ -12,6 +13,7 @@ export const landmarks = [
 	{
 		id: "st-charles-borromeo-cathedral",
 		name: "St. Charles Borromeo Cathedral",
+		image: "/images/st-charles-cathedral.jpg",
 		category: "Faith & Heritage",
 		location: "San Carlos City center",
 		summary:

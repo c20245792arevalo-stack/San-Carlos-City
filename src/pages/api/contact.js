@@ -18,6 +18,11 @@ export async function POST({ request, redirect }) {
     const email = String(formData.get("email") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
     const emailLooksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const emailLooksMistyped = /@[^@\s]+\.con$/i.test(email);
+
+    if (emailLooksMistyped) {
+        return redirect("/error?reason=email", 303);
+    }
 
     if (
         !name ||
@@ -41,7 +46,7 @@ export async function POST({ request, redirect }) {
             from: RESEND_FROM_EMAIL || "Website Contact <onboarding@resend.dev>",
             to: [CONTACT_TO_EMAIL],
             replyTo: email,
-            subject: `New portfolio inquiry from ${name}`,
+            subject: `New San Carlos City tourism inquiry from ${name}`,
             text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
             html: createEmailHtml({ name, email, message }),
         });
@@ -69,7 +74,7 @@ function createEmailHtml({ name, email, message }) {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>New portfolio inquiry</title>
+    <title>New San Carlos City tourism inquiry</title>
   </head>
   <body style="margin:0;padding:0;background:#eaf0f8;font-family:Arial,Helvetica,sans-serif;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#eaf0f8;">
@@ -93,7 +98,7 @@ function createEmailHtml({ name, email, message }) {
             <tr>
               <td style="padding:36px 32px 32px;">
                 <p style="margin:0 0 10px;color:#93c5fd;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;">
-                  Portfolio inquiry
+                  San Carlos City tourism inquiry
                 </p>
                 <h1 style="margin:0 0 28px;color:#ffffff;font-size:28px;line-height:36px;font-weight:700;">
                   You have a new message
@@ -126,7 +131,7 @@ function createEmailHtml({ name, email, message }) {
                 <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin-top:28px;">
                   <tr>
                     <td style="border-radius:8px;background:#facc15;">
-                      <a href="mailto:${safeEmail}?subject=Re:%20Your%20portfolio%20inquiry" style="display:inline-block;padding:13px 20px;color:#111827;font-size:14px;font-weight:700;text-decoration:none;">Reply to ${safeName}</a>
+                      <a href="mailto:${safeEmail}?subject=Re:%20Your%20San%20Carlos%20City%20tourism%20inquiry" style="display:inline-block;padding:13px 20px;color:#111827;font-size:14px;font-weight:700;text-decoration:none;">Reply to ${safeName}</a>
                     </td>
                   </tr>
                 </table>
@@ -134,7 +139,7 @@ function createEmailHtml({ name, email, message }) {
             </tr>
             <tr>
               <td style="padding:20px 32px;border-top:1px solid #1e3554;color:#7890ad;font-size:12px;line-height:18px;">
-                Sent from your portfolio contact form
+                Sent from the San Carlos City Heritage Guide tourism inquiry form
               </td>
             </tr>
           </table>
